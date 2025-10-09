@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "urlparse"
-version = "v0.1.1"
+version = "0.1.1"
 description = "Clean URL handling made easy"
 authors = [{name = "Rahul Vinod Vishwakarma", email = "rahulvv8878@gmail.com"}]
 license = {text = "MIT"}

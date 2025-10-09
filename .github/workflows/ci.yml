@@ -5,14 +5,23 @@ on:
     branches: [ main, develop ]
   pull_request:
     branches: [ main ]
+    types: [opened, synchronize, reopened, closed]
+  release:
+    types: [published, created]
 
 jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        # Full matrix for PRs and releases
         os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+        # Reduced matrix for regular pushes
+        include:
+          - os: ubuntu-latest
+            python-version: "3.12"
+            condition: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 
     steps:
     - uses: actions/checkout@v4

@@ -296,24 +296,24 @@ class TestURLValidation(URLParseTestCase):
         # Create a valid URL
         original_url = URL("https://example.com")
         self.assertTrue(original_url.is_valid())
-        
+
         # Store the original state
         original_port = original_url.port
         original_str = str(original_url)
-        
+
         # Use modification methods - these should return new objects
         new_url = original_url.with_port(8080)
-        
+
         # The original URL should be unchanged
         self.assertEqual(original_url.port, original_port)
         self.assertEqual(str(original_url), original_str)
         self.assertTrue(original_url.is_valid())
-        
+
         # The new URL should have the modified state
         self.assertEqual(new_url.port, 8080)
         self.assertNotEqual(str(original_url), str(new_url))
         self.assertTrue(new_url.is_valid())
-        
+
         # They should be different objects
         self.assertIsNot(original_url, new_url)
 

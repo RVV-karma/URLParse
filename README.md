@@ -256,7 +256,7 @@ year = scrape_url.path.parent.name  # "2024"
 
 ## Development Status
 
-This project is currently in **Alpha** (0.1.1). The core functionality is being implemented with a focus on simplicity and usability.
+This project is currently in **Alpha** (0.1.2). The core functionality is being implemented with a focus on simplicity and usability.
 
 ## Contributing
 

@@ -1,7 +1,7 @@
 """urlparse - Clean URL handling made easy"""
 
 # Version
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 # Main classes
 from .url import URL

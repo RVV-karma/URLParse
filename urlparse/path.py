@@ -51,23 +51,24 @@ class URLPath:
             self._segments = path._segments
             self._is_absolute = path._is_absolute
             self._str = path._str
-        else:
+        elif isinstance(path, str):
             # Parse from string
             self._parse_path(path)
+        else:
+            # Invalid type
+            raise TypeError(
+                f"Path must be a string or URLPath, got {type(path).__name__}",
+                expected_type="str or URLPath",
+                actual_type=type(path).__name__,
+            )
 
     def _parse_path(self, path: str):
         """Parse a path string into segments."""
-        if not path:
+        if path == "":
             self._segments = []
             self._is_absolute = False
             self._str = ""
         else:
-            if not isinstance(path, str):
-                raise TypeError(
-                    f"Path must be a string, got {type(path).__name__}",
-                    expected_type="str",
-                    actual_type=type(path).__name__,
-                )
 
             # Parse path into segments
             self._is_absolute = path.startswith("/")

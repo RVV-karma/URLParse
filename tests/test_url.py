@@ -5,7 +5,16 @@ Tests for URL class
 
 import unittest
 from tests.conftest import URLParseTestCase, INVALID_URLS
-from urlparse import URL, QueryParams, URLPath, parse, join, TypeError, ValidationError, ParseError
+from urlparse import (
+    URL,
+    QueryParams,
+    URLPath,
+    parse,
+    join,
+    TypeError,
+    ValidationError,
+    ParseError,
+)
 
 
 class TestURLCreation(URLParseTestCase):
@@ -282,6 +291,32 @@ class TestURLValidation(URLParseTestCase):
                 url = URL(url_str)
                 self.assertTrue(url.is_valid(), f"URL should be valid: {url_str}")
 
+    def test_url_immutability(self):
+        """Test that URL modification methods return new objects"""
+        # Create a valid URL
+        original_url = URL("https://example.com")
+        self.assertTrue(original_url.is_valid())
+        
+        # Store the original state
+        original_port = original_url.port
+        original_str = str(original_url)
+        
+        # Use modification methods - these should return new objects
+        new_url = original_url.with_port(8080)
+        
+        # The original URL should be unchanged
+        self.assertEqual(original_url.port, original_port)
+        self.assertEqual(str(original_url), original_str)
+        self.assertTrue(original_url.is_valid())
+        
+        # The new URL should have the modified state
+        self.assertEqual(new_url.port, 8080)
+        self.assertNotEqual(str(original_url), str(new_url))
+        self.assertTrue(new_url.is_valid())
+        
+        # They should be different objects
+        self.assertIsNot(original_url, new_url)
+
     def test_is_absolute(self):
         """Test is_absolute method"""
         # Absolute URLs (have both scheme and host)
@@ -390,60 +425,60 @@ class TestURLTypeValidation(URLParseTestCase):
         """Test invalid URL input types"""
         with self.assertRaises(TypeError):
             URL(123)
-        
+
         with self.assertRaises(ParseError):
             URL(None)
-        
+
         with self.assertRaises(ParseError):
             URL([])
-        
+
         with self.assertRaises(ParseError):
             URL({})
 
     def test_invalid_scheme_types(self):
         """Test invalid scheme types in with_scheme"""
         url = URL("https://example.com")
-        
+
         with self.assertRaises(TypeError):
             url.with_scheme(123)
-        
+
         with self.assertRaises(TypeError):
             url.with_scheme(None)
 
     def test_invalid_host_types(self):
         """Test invalid host types in with_host"""
         url = URL("https://example.com")
-        
+
         with self.assertRaises(TypeError):
             url.with_host(123)
-        
+
         with self.assertRaises(TypeError):
             url.with_host(None)
 
     def test_invalid_port_types(self):
         """Test invalid port types in with_port"""
         url = URL("https://example.com")
-        
+
         with self.assertRaises(TypeError):
             url.with_port("8080")
-        
+
         with self.assertRaises(TypeError):
             url.with_port([])
 
     def test_invalid_scheme_characters(self):
         """Test invalid scheme characters"""
         url = URL("https://example.com")
-        
+
         with self.assertRaises(ValidationError):
             url.with_scheme("123invalid")
-        
+
         with self.assertRaises(ValidationError):
             url.with_scheme("invalid@scheme")
 
     def test_invalid_host_format(self):
         """Test invalid host format"""
         url = URL("https://example.com")
-        
+
         # Empty host should be allowed (it's valid)
         new_url = url.with_host("")
         self.assertEqual(new_url.host, "")
@@ -451,10 +486,10 @@ class TestURLTypeValidation(URLParseTestCase):
     def test_invalid_port_range(self):
         """Test invalid port range"""
         url = URL("https://example.com")
-        
+
         with self.assertRaises(ValidationError):
             url.with_port(-1)
-        
+
         with self.assertRaises(ValidationError):
             url.with_port(65536)
 
@@ -466,14 +501,14 @@ class TestURLTypeValidation(URLParseTestCase):
     def test_invalid_query_types(self):
         """Test invalid query types in with_query"""
         url = URL("https://example.com")
-        
+
         # Test with valid types (str, dict, QueryParams, None)
         new_url1 = url.with_query("key=value")
         self.assertEqual(str(new_url1), "https://example.com?key=value")
-        
+
         new_url2 = url.with_query({"key": "value"})
         self.assertEqual(str(new_url2), "https://example.com?key=value")
-        
+
         new_url3 = url.with_query(None)
         self.assertEqual(str(new_url3), "https://example.com?None")
 
@@ -481,24 +516,26 @@ class TestURLTypeValidation(URLParseTestCase):
         """Test URL reconstruction with various component combinations"""
         # Test with all components
         url1 = URL("https://example.com:8080/path?query=value#fragment")
-        self.assertEqual(str(url1), "https://example.com:8080/path?query=value#fragment")
-        
+        self.assertEqual(
+            str(url1), "https://example.com:8080/path?query=value#fragment"
+        )
+
         # Test with scheme and host only
         url2 = URL("https://example.com")
         self.assertEqual(str(url2), "https://example.com")
-        
+
         # Test with host and port only (protocol-relative)
         with self.assertRaises(ValidationError):
             URL("//example.com:8080")
-        
+
         # Test with path only
         url4 = URL("/path/to/file")
         self.assertEqual(str(url4), "/path/to/file")
-        
+
         # Test with query only
         url5 = URL("?query=value")
         self.assertEqual(str(url5), "?query=value")
-        
+
         # Test with fragment only
         url6 = URL("#fragment")
         self.assertEqual(str(url6), "#fragment")
@@ -507,21 +544,18 @@ class TestURLTypeValidation(URLParseTestCase):
         """Test direct QueryParams assignment in with_query"""
         url = URL("https://example.com")
         query_params = QueryParams("key=value")
-        
+
         # Test direct QueryParams assignment
         new_url = url.with_query(query_params)
         self.assertEqual(str(new_url), "https://example.com?key=value")
 
     def test_validation_error_handling(self):
         """Test validation error handling in is_valid"""
-        # Test URL with invalid components
-        url = URL("https://example.com")
-        
         # Test with invalid port
         url2 = URL("https://example.com")
         url2._port = -1
         self.assertFalse(url2.is_valid())
-        
+
         # Test with invalid scheme
         url3 = URL("https://example.com")
         url3._scheme = "123invalid"
@@ -566,15 +600,15 @@ class TestURLTypeValidation(URLParseTestCase):
         """Test URL reconstruction with both host and port (line 211)"""
         url = URL("https://example.com:8080")
         self.assertEqual(str(url), "https://example.com:8080")
-        
+
         # Test with explicit port 0
         url2 = URL("https://example.com:0")
         self.assertEqual(str(url2), "https://example.com:0")
-        
+
         # Test with different ports to ensure line 211 is hit
         url3 = URL("https://example.com:443")
         self.assertEqual(str(url3), "https://example.com:443")
-        
+
         url4 = URL("https://example.com:80")
         self.assertEqual(str(url4), "https://example.com:80")
 
@@ -582,27 +616,27 @@ class TestURLTypeValidation(URLParseTestCase):
         """Test URL reconstruction with fragment only (line 227)"""
         url = URL("#fragment")
         self.assertEqual(str(url), "#fragment")
-        
+
         # Test with fragment and other components
         url2 = URL("https://example.com#fragment")
         self.assertEqual(str(url2), "https://example.com#fragment")
-        
+
         # Test with different fragments to ensure line 227 is hit
         url3 = URL("https://example.com#section1")
         self.assertEqual(str(url3), "https://example.com#section1")
-        
+
         url4 = URL("https://example.com#anchor")
         self.assertEqual(str(url4), "https://example.com#anchor")
-        
+
         url5 = URL("https://example.com#top")
         self.assertEqual(str(url5), "https://example.com#top")
-        
+
         # Force reconstruction by clearing cache and calling __str__
         url6 = URL("https://example.com:9999#test")
         url6._str = None  # Clear cache to force reconstruction
         result = str(url6)
         self.assertEqual(result, "https://example.com:9999#test")
-        
+
         # Test another URL with different port and fragment
         url7 = URL("https://example.com:3000#api")
         url7._str = None  # Clear cache to force reconstruction

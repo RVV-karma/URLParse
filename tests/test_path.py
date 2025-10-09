@@ -69,19 +69,19 @@ class TestURLPathCreation(URLParseTestCase):
         # Non-string, non-URLPath types should raise TypeError
         with self.assertRaises(TypeError):
             URLPath(123)
-        
+
         with self.assertRaises(TypeError):
             URLPath(None)
-        
+
         with self.assertRaises(TypeError):
             URLPath(object())
-        
+
         with self.assertRaises(TypeError):
             URLPath([])
-        
+
         with self.assertRaises(TypeError):
             URLPath({})
-        
+
         with self.assertRaises(TypeError):
             URLPath(set())
 
@@ -137,12 +137,12 @@ class TestURLPathProperties(URLParseTestCase):
         path = URLPath("/path/.hidden.txt")
         self.assertEqual(path.stem, ".hidden")
         self.assertEqual(path.suffix, ".txt")
-        
+
         # Hidden files with no extension
         path = URLPath("/path/.hidden")
         self.assertEqual(path.stem, ".hidden")
         self.assertEqual(path.suffix, "")
-        
+
         # Hidden files with multiple extensions
         path = URLPath("/path/.hidden.tar.gz")
         self.assertEqual(path.stem, ".hidden.tar")
@@ -203,11 +203,11 @@ class TestURLPathOperations(URLParseTestCase):
     def test_truediv_with_non_string_types(self):
         """Test / operator with non-string types"""
         path = URLPath("path/to")
-        
+
         # Test with integer (should convert to string)
         result = path / 123
         self.assertEqual(str(result), "path/to/123")
-        
+
         # Test with None (should convert to string)
         result = path / None
         self.assertEqual(str(result), "path/to/None")
@@ -275,7 +275,7 @@ class TestURLPathOperations(URLParseTestCase):
         empty_path = URLPath("")
         result = empty_path.with_name("file.txt")
         self.assertEqual(str(result), "file.txt")
-        
+
         # Single segment path
         single_path = URLPath("file.txt")
         result = single_path.with_name("newfile.py")
@@ -296,7 +296,7 @@ class TestURLPathOperations(URLParseTestCase):
         path2 = URLPath("file.txt")
         result = path1 / path2
         self.assertEqual(str(result), "/path/to/file.txt")
-        
+
         # Test with absolute URLPath
         path3 = URLPath("/absolute/path")
         result = path1 / path3

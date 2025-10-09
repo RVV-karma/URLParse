@@ -7,7 +7,7 @@ name = "urlparse"
 version = "0.1.0"
 description = "Clean URL handling made easy"
 authors = [{name = "Rahul Vinod Vishwakarma", email = "rahulvv8878@gmail.com"}]
-license = "MIT"
+license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.8"
 classifiers = [

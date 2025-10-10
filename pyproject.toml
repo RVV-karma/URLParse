@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "urlops"
-version = "1.0.1"
+version = "1.0.2"
 description = "Clean URL handling made easy"
-authors = [{name = "Rahul Vinod Vishwakarma", email = "rahulvv8878@gmail.com"}]
+authors = [{name = "Rahul Vishwakarma", email = "rahulvv8878@gmail.com"}]
 license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.8"

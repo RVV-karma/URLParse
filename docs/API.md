@@ -1,13 +1,13 @@
-# urlparse API Reference
+# urlops API Reference
 
 ## Overview
 
-This API reference documents all public classes, methods, and functions in the `urlparse` library.
+This API reference documents all public classes, methods, and functions in the `urlops` library.
 
 **Import Statement:**
 ```python
-from urlparse import URL, QueryParams, URLPath, parse, join
-from urlparse import URLParseError, ParseError, ValidationError, TypeError
+from urlops import URL, QueryParams, URLPath, parse, join
+from urlops import URLParseError, ParseError, ValidationError, TypeError
 ```
 
 **Type Imports:**
@@ -17,16 +17,16 @@ from typing import Union, List, Tuple, Optional
 
 **Exception Imports:**
 ```python
-from urlparse import URLParseError, ParseError, ValidationError, TypeError
+from urlops import URLParseError, ParseError, ValidationError, TypeError
 ```
 
-The `urlparse` library provides a clean, immutable API for URL manipulation. This document covers all public classes, methods, and functions.
+The `urlops` library provides a clean, immutable API for URL manipulation. This document covers all public classes, methods, and functions.
 
 ## Exception Hierarchy
 
-The `urlparse` library uses only custom exceptions, never built-in Python exceptions:
+The `urlops` library uses only custom exceptions, never built-in Python exceptions:
 
-- **`URLParseError`**: Base exception for all urlparse errors
+- **`URLParseError`**: Base exception for all urlops errors
 - **`ParseError`**: Raised when URL parsing fails
 - **`ValidationError`**: Raised when URL validation fails  
 - **`TypeError`**: Raised when incorrect types are provided
@@ -655,7 +655,7 @@ All errors include descriptive messages to help with debugging.
 ### Basic Usage
 
 ```python
-from urlparse import URL, parse, join
+from urlops import URL, parse, join
 
 # Create URL
 url = URL("https://example.com/api/users?page=1")
@@ -678,7 +678,7 @@ print(path)          # "https://api.example.com:8080/api/users/123/profile"
 ### Query Parameters
 
 ```python
-from urlparse import URL
+from urlops import URL
 
 url = URL("https://api.example.com/search?q=python&category=web&tag=api&tag=rest")
 
@@ -695,7 +695,7 @@ print(new_query)                # "q=javascript&category=web&tag=api&tag=rest&pa
 ### Path Operations
 
 ```python
-from urlparse import URL
+from urlops import URL
 
 url = URL("https://example.com/docs/guide.pdf")
 

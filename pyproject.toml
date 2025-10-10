@@ -3,8 +3,8 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "urlparse"
-version = "0.1.2"
+name = "urlops"
+version = "1.0.0"
 description = "Clean URL handling made easy"
 authors = [{name = "Rahul Vinod Vishwakarma", email = "rahulvv8878@gmail.com"}]
 license = {text = "MIT"}
@@ -32,14 +32,14 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/RVV-karma/urlparse"
-Documentation = "https://github.com/RVV-karma/urlparse#readme"
-Repository = "https://github.com/RVV-karma/urlparse.git"
-"Bug Tracker" = "https://github.com/RVV-karma/urlparse/issues"
+Homepage = "https://github.com/RVV-karma/urlops"
+Documentation = "https://github.com/RVV-karma/urlops#readme"
+Repository = "https://github.com/RVV-karma/urlops.git"
+"Bug Tracker" = "https://github.com/RVV-karma/urlops/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["urlparse*"]
+include = ["urlops*"]
 
 [tool.black]
 line-length = 88

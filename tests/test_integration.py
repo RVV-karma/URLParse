@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Integration tests for urlparse
+Integration tests for urlops
 """
 
 import unittest
 from tests.conftest import URLParseTestCase
-from urlparse import QueryParams, parse, join
-from urlparse.exceptions import ParseError, ValidationError
+from urlops import QueryParams, parse, join
+from urlops.exceptions import ParseError, ValidationError
 
 
 class TestURLIntegration(URLParseTestCase):

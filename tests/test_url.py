@@ -5,7 +5,7 @@ Tests for URL class
 
 import unittest
 from tests.conftest import URLParseTestCase, INVALID_URLS
-from urlparse import (
+from urlops import (
     URL,
     QueryParams,
     URLPath,
@@ -158,7 +158,7 @@ class TestURLModification(URLParseTestCase):
         )
 
         # Test with URLPath object
-        from urlparse import URLPath
+        from urlops import URLPath
 
         path_obj = URLPath("/path/object")
         new_url2 = self.url.with_path(path_obj)
@@ -262,7 +262,7 @@ class TestURLPathOperations(URLParseTestCase):
 
     def test_truediv_with_urlpath(self):
         """Test / operator with URLPath"""
-        from urlparse import URLPath
+        from urlops import URLPath
 
         path_obj = URLPath("urlpath")
         new_url = self.url / path_obj

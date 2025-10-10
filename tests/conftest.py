@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Test utilities and fixtures for urlparse tests
+Test utilities and fixtures for urlops tests
 """
 
 import unittest
 from typing import List, Tuple
-from urlparse import URL, QueryParams, URLPath
-from urlparse.exceptions import ParseError, ValidationError
+from urlops import URL, QueryParams, URLPath
+from urlops.exceptions import ParseError, ValidationError
 
 
 class URLParseTestCase(unittest.TestCase):
-    """Base test case with common utilities for urlparse tests"""
+    """Base test case with common utilities for urlops tests"""
 
     def assertURLComponents(
         self,

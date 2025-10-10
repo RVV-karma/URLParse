@@ -1,10 +1,10 @@
-"""Custom exceptions for urlparse"""
+"""Custom exceptions for urlops"""
 
 from typing import Optional
 
 
 class URLParseError(Exception):
-    """Base exception for urlparse errors"""
+    """Base exception for urlops errors"""
 
     pass
 

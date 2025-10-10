@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Test runner for urlparse tests
+Test runner for urlops tests
 """
 
 import unittest
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def run_tests():
-    """Run all urlparse tests"""
+    """Run all urlops tests"""
     # Discover and run all tests
     loader = unittest.TestLoader()
     start_dir = os.path.dirname(os.path.abspath(__file__))

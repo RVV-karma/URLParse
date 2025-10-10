@@ -1,17 +1,17 @@
-# urlparse
+# urlops
 
 Clean URL handling made easy.
 
 ## Overview
 
-urlparse provides a simple, clean API for working with URLs. It offers immutable URL objects with intuitive operations that make URL manipulation feel natural.
+urlops provides a simple, clean API for working with URLs. It offers immutable URL objects with intuitive operations that make URL manipulation feel natural.
 
 ## Features
 
 - **Intuitive API** - Natural operations like `/` for path joining
 - **Immutable design** - All operations return new instances
 - **Multi-value query parameters** - Proper handling of complex query strings
-- **Custom exceptions** - Only uses urlparse-specific exceptions, never built-in Python exceptions
+- **Custom exceptions** - Only uses urlops-specific exceptions, never built-in Python exceptions
 - **Simple and focused** - Core functionality without unnecessary complexity
 
 ## Installation
@@ -19,15 +19,15 @@ urlparse provides a simple, clean API for working with URLs. It offers immutable
 ### From PyPI (when available)
 
 ```bash
-pip install urlparse
+pip install urlops
 ```
 
 ### From Source
 
 ```bash
 # Clone the repository
-git clone https://github.com/RVV-karma/urlparse.git
-cd urlparse
+git clone https://github.com/RVV-karma/urlops.git
+cd urlops
 
 # Install in development mode
 pip install -e .
@@ -45,8 +45,8 @@ pip install -e ".[dev]"
 
 ```bash
 # Clone and setup
-git clone https://github.com/RVV-karma/urlparse.git
-cd urlparse
+git clone https://github.com/RVV-karma/urlops.git
+cd urlops
 
 # Install development dependencies
 make dev-install
@@ -62,7 +62,7 @@ make format
 ## Quick Start
 
 ```python
-from urlparse import URL, parse, join
+from urlops import URL, parse, join
 
 # Create a URL
 url = URL("https://example.com/api/users?page=1&sort=name")
@@ -94,7 +94,7 @@ print(new_url)       # "https://api.example.com:8080/api/users?page=1&sort=name"
 ### URL Creation and Parsing
 
 ```python
-from urlparse import URL, parse
+from urlops import URL, parse
 
 # Different ways to create URLs
 url1 = URL("https://example.com/path")
@@ -111,7 +111,7 @@ print(url1.is_valid())     # True
 ### Path Operations
 
 ```python
-from urlparse import URL
+from urlops import URL
 
 url = URL("https://example.com/api/v1")
 
@@ -139,7 +139,7 @@ print(file_path.suffix) # ".pdf"
 ### Query Parameter Handling
 
 ```python
-from urlparse import URL
+from urlops import URL
 
 # Create URL with query parameters
 url = URL("https://api.example.com/search?q=python&category=web&tag=api&tag=rest")
@@ -168,7 +168,7 @@ print(final_query)              # "q=python&category=web&tag=api&tag=rest&page=3
 ### URL Modification
 
 ```python
-from urlparse import URL
+from urlops import URL
 
 base_url = URL("https://example.com/api")
 
@@ -188,7 +188,7 @@ print(final_url)  # "https://api.example.com:8080/api/users/123?format=json#prof
 ### Factory Functions
 
 ```python
-from urlparse import parse, join
+from urlops import parse, join
 
 # Parse function
 url = parse("https://example.com/api/v1")
@@ -202,7 +202,7 @@ print(api_url)  # "https://api.example.com/v1/users/123"
 ### Error Handling
 
 ```python
-from urlparse import URL, ParseError, ValidationError, TypeError
+from urlops import URL, ParseError, ValidationError, TypeError
 
 try:
     # Invalid URL
@@ -232,7 +232,7 @@ except TypeError as e:
 ### Real-World Examples
 
 ```python
-from urlparse import URL
+from urlops import URL
 
 # API endpoint construction
 base_api = URL("https://api.github.com")
@@ -256,7 +256,7 @@ year = scrape_url.path.parent.name  # "2024"
 
 ## Development Status
 
-This project is currently in **Alpha** (0.1.2). The core functionality is being implemented with a focus on simplicity and usability.
+This project is currently in **Stable** (1.0.0). The core functionality is complete and ready for production use.
 
 ## Contributing
 
@@ -264,7 +264,7 @@ Contributions are welcome! Please see our [TODO.md](TODO.md) for current develop
 
 ## Repository
 
-This project is hosted on GitHub: [https://github.com/RVV-karma/urlparse](https://github.com/RVV-karma/urlparse)
+This project is hosted on GitHub: [https://github.com/RVV-karma/urlops](https://github.com/RVV-karma/urlops)
 
 ## License
 

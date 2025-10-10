@@ -1,1 +1,1 @@
-"""Tests for urlparse package"""
+"""Tests for urlops package"""

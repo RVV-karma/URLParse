@@ -5,8 +5,8 @@ Tests for URLPath class
 
 import unittest
 from tests.conftest import URLParseTestCase, INVALID_PATHS
-from urlparse import URLPath
-from urlparse.exceptions import ValidationError, TypeError
+from urlops import URLPath
+from urlops.exceptions import ValidationError, TypeError
 
 
 class TestURLPathCreation(URLParseTestCase):

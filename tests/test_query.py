@@ -5,8 +5,8 @@ Tests for QueryParams class
 
 import unittest
 from tests.conftest import URLParseTestCase, INVALID_QUERY_STRINGS
-from urlparse import QueryParams
-from urlparse.exceptions import ValidationError, TypeError
+from urlops import QueryParams
+from urlops.exceptions import ValidationError, TypeError
 
 
 class TestQueryParamsCreation(URLParseTestCase):

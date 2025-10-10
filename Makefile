@@ -1,4 +1,4 @@
-# urlparse Makefile
+# urlops Makefile
 # Minimal commands for development and testing
 
 .PHONY: help test test-coverage clean install dev-install lint format format-check
@@ -22,7 +22,7 @@ test:
 
 # Run tests with coverage
 test-coverage:
-	pytest tests/ --cov=urlparse --cov-report=term-missing --cov-report=xml
+	pytest tests/ --cov=urlops --cov-report=term-missing --cov-report=xml
 
 # Install package in development mode
 install:
@@ -34,15 +34,15 @@ dev-install:
 
 # Run linting
 lint:
-	ruff check urlparse/ tests/
+	ruff check urlops/ tests/
 
 # Format code
 format:
-	black urlparse/ tests/
+	black urlops/ tests/
 
 # Check code formatting
 format-check:
-	black --check urlparse/ tests/
+	black --check urlops/ tests/
 
 
 # Clean build artifacts

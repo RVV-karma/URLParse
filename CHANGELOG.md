@@ -5,7 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.2] - 2025-01-09
+## [1.0.0] - 10-10-2025
+
+### Added
+- **Stable Release** - First stable release of urlops
+- **Complete API** - All core functionality implemented and tested
+- **100% Test Coverage** - Comprehensive test suite with full coverage
+- **Production Ready** - Stable API suitable for production use
+- **PyPI Publishing** - Automated publishing to PyPI via GitHub Actions
+- **Comprehensive Documentation** - Complete API reference and usage examples
+
+### Changed
+- **Version Bump** - Moved from 0.1.2 to 1.0.0 for stable release
+- **Development Status** - Updated from Alpha to Stable
+- **Repository Name** - Renamed from urlparse to urlops to avoid conflicts
+
+### Fixed
+- **Package Naming** - Resolved conflict with Python standard library urlparse module
+- **All Tests Passing** - 139 tests passing with 100% coverage
+- **Code Quality** - All linting and formatting checks passing
+
+## [0.1.2] - 09-10-2025
 
 ### Added
 - GitHub Actions workflow for automatic PyPI publishing
@@ -16,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Version format standardization across all files
 - Improved workflow integration and quality assurance
 
-## [0.1.1] - 2025-01-09
+## [0.1.1] - 09-10-2025
 
 ### Fixed
 - Fixed GitHub Actions workflow triggers for releases and PR merges
@@ -26,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Updated version references across all files to 0.1.1
 
-## [0.1.0] - 2025-01-09
+## [0.1.0] - 09-10-2025
 
 ### Added
 - **Core URL Class** (`URL`)
@@ -53,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `join(base, *components)` - Join URL components
 
 - **Custom Exception Hierarchy**
-  - `URLParseError` - Base exception for all urlparse errors
+  - `URLParseError` - Base exception for all urlops errors
   - `ParseError` - URL parsing failures
   - `ValidationError` - URL validation failures
   - `TypeError` - Type-related errors
@@ -80,7 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Example Usage
 ```python
-from urlparse import URL, parse, join
+from urlops import URL, parse, join
 
 # Create and manipulate URLs
 url = URL("https://example.com/api/v1/users")

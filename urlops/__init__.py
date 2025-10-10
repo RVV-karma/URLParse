@@ -1,7 +1,7 @@
 """urlops - Clean URL handling made easy"""
 
 # Version
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 # Main classes
 from .url import URL

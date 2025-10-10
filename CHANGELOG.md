@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 10-10-2025
+
+### Fixed
+- **Publish Workflow** - Fixed check name to match CI job name (ci_test)
+- **Workflow Timing** - Optimized wait interval to 10 seconds and timeout to 10 minutes
+- **CI Job Naming** - Renamed CI job from 'test' to 'ci_test' for clarity
+
 ## [1.0.3] - 10-10-2025
 
 ### Fixed
